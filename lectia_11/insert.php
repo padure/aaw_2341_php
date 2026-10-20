@@ -1,37 +1,5 @@
 <?php
-$server = "localhost";
-$user = "root";
-$password = "";
-$db = "lectia_11";
 
-if ($_SERVER['REQUEST_METHOD'] === "POST") {
-    $denumire = $_POST['denumire'];
-    $categorie = $_POST['categorie'];
-    $cantitate = $_POST['cantitate'];
-    //Conexiunea cu DB
-    $pdo = new PDO(
-        'mysql:host=127.0.0.1;port=3306;'
-        . 'dbname=' . $db . ';charset=utf8mb4',
-        $user,
-        $password,
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]
-    );
-    $stmt = $pdo->prepare(
-        'INSERT INTO echipamente
-         (denumire, categorie, cantitate)
-         VALUES (:denumire, :categorie, :cantitate)'
-    );
-    $stmt->bindValue(':denumire', $denumire, PDO::PARAM_STR);
-    $stmt->bindValue(':categorie', $categorie, PDO::PARAM_STR);
-    $stmt->bindValue(':cantitate', $cantitate, PDO::PARAM_INT);
-    $stmt->execute();
-    header('location:index.php');
-    exit;
-}
 ?>
 <!DOCTYPE html>
 <html lang="ro">

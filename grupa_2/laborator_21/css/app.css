@@ -1,0 +1,41 @@
+/* Meniul */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+nav{
+    background-color: #ffd700;
+    height: 10dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+nav a{
+    text-decoration: none;
+    color: brown;
+}
+
+/* Main */
+main{
+    width: 800px;
+    margin: 0 auto;
+}
+
+main .title{
+    text-align: center;
+    margin: 10px 0;
+}
+
+main .card{
+    background-color: #ffd70010;
+    padding: 8px;
+    width: 25dvw;
+    line-height: 2;
+}
+.echipamente{
+    display: flex;
+    gap: 20px;
+    margin-bottom: 5dvh;
+}
