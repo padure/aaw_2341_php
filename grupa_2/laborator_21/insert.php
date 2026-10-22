@@ -8,6 +8,11 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $denumire = $_POST['denumire'];
     $categorie = $_POST['categorie'];
     $cantitate = $_POST['cantitate'];
+
+    if( !strlen($denumire) || !strlen($categorie) || !strlen($cantitate) ){
+        header('location:insert.php?error=empty');
+        exit;
+    }
     //Conexiunea cu DB
     $pdo = new PDO(
         'mysql:host=127.0.0.1;port=3306;'
@@ -47,6 +52,9 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     <?php include_once "./partials/menu.php" ?>
     <main>
         <h4 class="title">Adauga un echipament</h4>
+        <?php if(isset($_GET['error'])): ?>
+            <div class="error">Campurile formularului sunt obligatorii!</div>
+        <?php endif; ?>
         <form action="" method="post">
             <div>
                 <label for="denumire">Denumire</label>
@@ -54,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
             </div>
             <div>
                 <label for="categorie">Categorie</label>
-                <select name="categorie" id="categorie">
+                <select name="categorie" id="categorie" >
                     <option value="Calculatoare">Calculatoare</option>
                     <option value="Periferice">Periferice</option>
                     <option value="Rețea">Rețea</option>
@@ -63,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
             </div>
             <div>
                 <label for="cantitate">Cantitate</label>
-                <input type="number" name="cantitate" id="cantitate" min="0">
+                <input type="number" name="cantitate" id="cantitate" min="0" >
             </div>
             <button type="submit" class="submit">Adauga</button>
         </form>

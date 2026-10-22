@@ -46,6 +46,14 @@ $pdo = null;
                         <h5>Denumire: <?= $echipament['denumire'] ?></h5>
                         <h5>Categori: <?= $echipament['categorie'] ?></h5>
                         <h5>Cantitate: <?= $echipament['cantitate'] ?></h5>
+                        <a  href="delete.php?id=<?=$echipament['id']?>"
+                            onclick="return confirm('Esti sigur?');" 
+                            class="delete">
+                           Sterge
+                        </a>
+                        <a  href="edit.php?id=<?=$echipament['id']?>" class="edit">
+                           Modifica
+                        </a>
                     </div>
                 <?php endforeach; ?>
             <?php endif; ?>
