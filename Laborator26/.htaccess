@@ -1,0 +1,5 @@
+Options -Indexes
+
+<FilesMatch "^(config|db|functions)(\.local|\.example)?\.php$|^schema\.sql$|^README\.md$|^\.gitignore$">
+    Require all denied
+</FilesMatch>

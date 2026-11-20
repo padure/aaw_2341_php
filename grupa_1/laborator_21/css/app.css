@@ -26,6 +26,7 @@ main .title{
 }
 .echipamente{
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
 }
 .echipamente .card{
@@ -41,6 +42,38 @@ footer{
     display: flex;
     align-items: center;
     justify-content: center;
-    bottom: 0;
-    position: absolute;
+}
+
+form{
+    width: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+form div{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+form input,
+form select{
+    padding: 5px;
+}
+form label{
+    font-weight: bolder;
+}
+
+form button{
+    padding: 5px;
+    background-color: orange;
+    border: 1px outset orange;
+    transition: border 0.2s ease-in-out;
+}
+form button:hover{
+    border: 1px outset #8b5b02;
+    transform: translateY(-1px);
+    cursor: pointer;
 }
