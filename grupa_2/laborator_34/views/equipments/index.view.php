@@ -13,10 +13,16 @@ foreach ($equipments as $item) {
         <h1 class="text-3xl font-semibold tracking-tight sm:text-[2.1rem]">Echipamente</h1>
         <p class="mt-2 text-sm leading-6 text-muted">Consultă și gestionează echipamentele înregistrate în inventar.</p>
     </div>
-    <a href="/equipments/create" class="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-[#b85e40] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#a95034] sm:self-auto">
-        <svg viewBox="0 0 24 24" fill="none" class="size-[18px]" aria-hidden="true"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        Adaugă echipament
-    </a>
+    <div class="flex flex-col gap-3 self-start sm:flex-row sm:self-auto">
+        <a href="/equipments/report/pdf" class="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-3 text-sm font-semibold text-[#51524b] shadow-sm transition hover:bg-[#f8f6f2]">
+            <svg viewBox="0 0 24 24" fill="none" class="size-[18px]" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v6h6M8 14h8m-8 3h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Descarcă raport PDF
+        </a>
+        <a href="/equipments/create" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#b85e40] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#a95034]">
+            <svg viewBox="0 0 24 24" fill="none" class="size-[18px]" aria-hidden="true"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Adaugă echipament
+        </a>
+    </div>
 </section>
 
 <section class="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

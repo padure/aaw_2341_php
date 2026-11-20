@@ -14,6 +14,7 @@ class EquipmentController extends Controller{
         ]));
         return $response;
     }
+
     public function create(Request $request, Response $response, $args){
         $response->getBody()->write($this->view('equipments/create.view.php'));
         return $response;
