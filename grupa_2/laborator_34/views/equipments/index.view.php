@@ -13,17 +13,30 @@ foreach ($equipments as $item) {
         <h1 class="text-3xl font-semibold tracking-tight sm:text-[2.1rem]">Echipamente</h1>
         <p class="mt-2 text-sm leading-6 text-muted">Consultă și gestionează echipamentele înregistrate în inventar.</p>
     </div>
-    <div class="flex flex-col gap-3 self-start sm:flex-row sm:self-auto">
+    <div class="flex flex-col gap-3 self-start sm:flex-row sm:flex-wrap sm:items-center sm:self-auto">
         <a href="/equipments/report/pdf" class="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-3 text-sm font-semibold text-[#51524b] shadow-sm transition hover:bg-[#f8f6f2]">
             <svg viewBox="0 0 24 24" fill="none" class="size-[18px]" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v6h6M8 14h8m-8 3h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             Descarcă raport PDF
         </a>
+        <form action="/equipments/report/email" method="post" class="flex flex-col gap-2 sm:flex-row">
+            <label class="sr-only" for="report-email">Adresa de email pentru raport</label>
+            <input id="report-email" name="email" type="email" required autocomplete="email" placeholder="Adresa de email" class="min-w-0 rounded-xl border border-line bg-white px-3 py-2.5 text-sm placeholder:text-[#aaa79f] focus:border-terracotta focus:outline-none focus:ring-4 focus:ring-[#c66d4e]/10 sm:w-48">
+            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-3 text-sm font-semibold text-[#51524b] shadow-sm transition hover:bg-[#f8f6f2]">
+                Trimite pe email
+            </button>
+        </form>
         <a href="/equipments/create" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#b85e40] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#a95034]">
             <svg viewBox="0 0 24 24" fill="none" class="size-[18px]" aria-hidden="true"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             Adaugă echipament
         </a>
     </div>
 </section>
+
+<?php if (!empty($reportEmailSent)): ?>
+    <div role="status" class="mb-6 rounded-xl border border-[#d1dfd0] bg-[#edf4eb] px-4 py-3 text-sm font-medium text-[#56745c]">
+        Raportul a fost trimis cu succes.
+    </div>
+<?php endif; ?>
 
 <section class="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
     <article class="rounded-2xl border border-line bg-white p-5">

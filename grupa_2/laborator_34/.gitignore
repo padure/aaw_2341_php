@@ -2,3 +2,6 @@
 /vendor
 package-lock.json
 composer.lock
+.env
+.env.*
+!.env.example

@@ -9,8 +9,10 @@ use App\Models\Equipment;
 class EquipmentController extends Controller{
     public function index(Request $request, Response $response, $args){
         $equipments = Equipment::all();
+        $reportEmailSent = ($request->getQueryParams()['report_email'] ?? '') === 'sent';
         $response->getBody()->write($this->view('equipments/index.view.php', [
-            'equipments' => $equipments
+            'equipments' => $equipments,
+            'reportEmailSent' => $reportEmailSent
         ]));
         return $response;
     }
