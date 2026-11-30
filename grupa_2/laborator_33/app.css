@@ -1,0 +1,358 @@
+
+/* =================================
+   RESETARE GENERALA
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f8f5ed;
+    color: #29251d;
+    min-height: 100vh;
+}
+
+/* =================================
+   TITLURI
+================================= */
+
+h3 {
+    text-align: center;
+    font-size: 28px;
+    color: #9c7625;
+    margin-bottom: 30px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* =================================
+   TABEL - LISTA IMOBILELOR
+================================= */
+
+table {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: #fffdf8;
+    border: none !important;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(120, 90, 30, 0.12);
+}
+
+thead {
+    background: linear-gradient(135deg, #b58b32, #d4af55);
+    color: #ffffff;
+}
+
+th {
+    padding: 19px 15px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    border: none;
+}
+
+td {
+    padding: 17px 15px;
+    text-align: center;
+    font-size: 14px;
+    border-bottom: 1px solid #eee5d1;
+    border-left: none;
+    border-right: none;
+}
+
+tbody tr {
+    transition: all 0.3s ease;
+}
+
+tbody tr:hover {
+    background: #f8f0dc;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =================================
+   BUTOANE TABEL
+================================= */
+
+td a {
+    display: inline-block;
+    text-decoration: none;
+    background: #b58b32;
+    color: #ffffff;
+    padding: 9px 17px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin: 3px;
+}
+
+td a:hover {
+    background: #927025;
+    transform: translateY(-2px);
+}
+
+td form {
+    display: inline-block;
+    margin: 3px;
+}
+
+td button {
+    background: #8c3830;
+    color: white;
+    border: none;
+    padding: 9px 17px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+td button:hover {
+    background: #692820;
+    transform: translateY(-2px);
+}
+
+/* =================================
+   FORMULAR - ADAUGARE IMOBIL
+================================= */
+
+form[action=""] {
+    width: 100%;
+    max-width: 550px;
+    margin: 20px auto;
+    padding: 35px 40px;
+    background: #fffdf8;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(120, 90, 30, 0.12);
+    border: 1px solid #eee5d1;
+}
+
+/* Titlu formular */
+
+form[action=""] h3 {
+    font-size: 25px;
+    margin-bottom: 30px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #d4af55;
+}
+
+/* Grupuri formular */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+/* Etichete */
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6d5423;
+    margin-bottom: 8px;
+}
+
+/* Inputuri */
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dfd2b5;
+    border-radius: 7px;
+    background: #fffefa;
+    color: #29251d;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: #b5aa94;
+}
+
+.form-group input:focus {
+    border-color: #b58b32;
+    box-shadow: 0 0 0 3px rgba(181, 139, 50, 0.15);
+    background: #ffffff;
+}
+
+/* Buton Adauga */
+
+form[action=""] > button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #b58b32, #d4af55);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+form[action=""] > button:hover {
+    background: linear-gradient(135deg, #927025, #b58b32);
+    box-shadow: 0 5px 15px rgba(146, 112, 37, 0.25);
+    transform: translateY(-2px);
+}
+
+form[action=""] > button:active {
+    transform: translateY(0);
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+    body {
+        padding: 30px 10px;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+
+    form[action=""] {
+        padding: 25px 20px;
+    }
+
+    form[action=""] h3 {
+        font-size: 21px;
+    }
+
+    th, td {
+        padding: 10px 7px;
+        font-size: 12px;
+    }
+
+    td a, td button {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    form[action=""] {
+        padding: 22px 16px;
+    }
+
+    .form-group input {
+        padding: 12px;
+    }
+}
+
+
+
+/* =================================
+   NAVBAR - GOLD DESIGN
+================================= */
+
+.navbar {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    padding: 16px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #29251d;
+    border-radius: 10px;
+
+    box-shadow: 0 5px 20px rgba(120, 90, 30, 0.15);
+}
+
+/* Logo */
+
+.nav-logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.nav-logo span {
+    color: #d4af55;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.nav-logo small {
+    color: #f8f5ed;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 4px;
+}
+
+/* Linkuri */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #f8f5ed;
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 10px 15px;
+    border-radius: 6px;
+
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    background: #b58b32;
+    color: #ffffff;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 12px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+        padding: 9px 10px;
+    }
+}
