@@ -1,0 +1,126 @@
+
+/* Resetare generală */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f3f6fb;
+    color: #263445;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header și navigare */
+header {
+    background-color: #1e3a5f;
+    padding: 20px 8%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #8ec5ff;
+}
+
+/* Conținut principal */
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
+    flex: 1;
+}
+
+h3 {
+    font-size: 26px;
+    color: #1e3a5f;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Tabel */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+thead {
+    background-color: #2563a6;
+    color: white;
+}
+
+th {
+    padding: 17px 20px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e8edf3;
+    font-size: 14px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f5f8fc;
+}
+
+tbody tr:hover {
+    background-color: #e5f1ff;
+    transition: background-color 0.2s;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Footer */
+footer {
+    background-color: #1e3a5f;
+    color: #dce8f5;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+/* Responsive - tablete și telefoane */
+@media (max-width: 650px) {
+    main {
+        width: 95%;
+        margin: 30px auto;
+    }
+
+    h3 {
+        font-size: 21px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+}

@@ -1,0 +1,2 @@
+<?php
+$titlu = "Cursul PHP";
